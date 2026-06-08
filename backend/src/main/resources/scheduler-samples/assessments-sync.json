@@ -1,0 +1,10 @@
+[
+  {
+    "employeeNumber": "EMP-ACTIVE-01",
+    "assessmentId": "SCHED-A-1",
+    "score": 91,
+    "maxScore": 100,
+    "assessedAt": "2026-06-02",
+    "competencyCode": "FORKLIFT"
+  }
+]

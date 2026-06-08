@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: corplearning
+      POSTGRES_USER: corpuser
+      POSTGRES_PASSWORD: corppass
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: docker,staging
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: corplearning
+      DB_USER: corpuser
+      DB_PASSWORD: corppass
+      REDIS_ENABLED: "true"
+      SPRING_REDIS_HOST: redis
+      RBAC_ENABLED: "true"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  pgdata:

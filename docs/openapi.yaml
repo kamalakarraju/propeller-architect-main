@@ -1,0 +1,14 @@
+openapi: 3.0.1
+info:
+  title: Corporate Learning Tracker API
+  version: 0.1.0-SNAPSHOT
+  description: POC API — live spec at /api/v1/openapi when the application is running.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/v1/ingest/attendance:
+    post:
+      summary: Ingest attendance records
+  /api/v1/reports/compliance:
+    post:
+      summary: Generate compliance report

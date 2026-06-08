@@ -1,0 +1,4 @@
+# Optional profile for RBAC testing: --spring.profiles.active=local,local-rbac
+corp-learning:
+  rbac:
+    enabled: true

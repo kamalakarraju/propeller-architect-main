@@ -1,0 +1,10 @@
+[
+  {
+    "employeeNumber": "EMP-ACTIVE-01",
+    "sessionId": "SCHED-SYNC-1",
+    "courseId": "MAND-101",
+    "sessionDate": "2026-06-03",
+    "status": "PRESENT",
+    "mandatory": true
+  }
+]

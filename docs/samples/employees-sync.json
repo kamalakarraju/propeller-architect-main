@@ -1,0 +1,9 @@
+[
+  {
+    "employeeNumber": "EMP-SYNC-01",
+    "fullName": "Scheduler Sync User",
+    "department": "Operations",
+    "roleId": "WAREHOUSE_OPERATOR",
+    "status": "ACTIVE"
+  }
+]

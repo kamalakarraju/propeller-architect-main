@@ -1,0 +1,106 @@
+spring:
+  application:
+    name: corporate-learning-tracker
+  profiles:
+    active: local
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+corp-learning:
+  ingest-api-key: ${INGEST_API_KEY:demo-ingest-key}
+  rbac:
+    enabled: ${RBAC_ENABLED:false}
+  oauth:
+    jwt-secret: ${OAUTH_JWT_SECRET:corp-learning-poc-jwt-secret-key-min-32-chars}
+    token-ttl-seconds: 3600
+  schedulers:
+    master-enabled: ${SCHEDULERS_ENABLED:true}
+  risk-scheduler:
+    enabled: ${RISK_SCHEDULER_ENABLED:true}
+    cron: ${RISK_SCHEDULER_CRON:0 0 6 * * ?}
+    chain-after-profile-refresh: ${RISK_CHAIN_AFTER_PROFILE:false}
+  employee-sync:
+    enabled: ${EMPLOYEE_SYNC_ENABLED:false}
+    cron: ${EMPLOYEE_SYNC_CRON:0 0 2 * * ?}
+    url: ${EMPLOYEE_SYNC_URL:}
+    file-path: ${EMPLOYEE_SYNC_FILE:}
+    auth-token: ${EMPLOYEE_SYNC_TOKEN:}
+  data-sync:
+    enabled: ${DATA_SYNC_ENABLED:false}
+    auth-token: ${DATA_SYNC_TOKEN:}
+    attendance:
+      enabled: ${ATTENDANCE_SYNC_ENABLED:true}
+      cron: ${ATTENDANCE_SYNC_CRON:0 0 * * * ?}
+      url: ${ATTENDANCE_SYNC_URL:}
+      file-path: ${ATTENDANCE_SYNC_FILE:}
+    assessments:
+      enabled: ${ASSESSMENT_SYNC_ENABLED:true}
+      cron: ${ASSESSMENT_SYNC_CRON:0 30 * * * ?}
+      url: ${ASSESSMENT_SYNC_URL:}
+      file-path: ${ASSESSMENT_SYNC_FILE:}
+    milestones:
+      enabled: ${MILESTONE_SYNC_ENABLED:true}
+      cron: ${MILESTONE_SYNC_CRON:0 45 * * * ?}
+      url: ${MILESTONE_SYNC_URL:}
+      file-path: ${MILESTONE_SYNC_FILE:}
+  profile-refresh:
+    enabled: ${PROFILE_REFRESH_ENABLED:false}
+    cron: ${PROFILE_REFRESH_CRON:0 0 5 * * ?}
+  reconciliation:
+    enabled: ${RECONCILIATION_ENABLED:false}
+    cron: ${RECONCILIATION_CRON:0 0 1 * * ?}
+    error-warning-threshold: ${RECONCILIATION_ERROR_THRESHOLD:5}
+  report-scheduler:
+    enabled: ${REPORT_SCHEDULE_CRON_ENABLED:false}
+    cron: ${REPORT_SCHEDULE_CRON:0 0 7 1 * ?}
+    types: ${REPORT_SCHEDULE_TYPES:COMPLIANCE_SUMMARY}
+    distribution: ${REPORT_SCHEDULE_DISTRIBUTION:in-app}
+    emails: ${REPORT_SCHEDULE_EMAILS:}
+  smtp:
+    enabled: ${SMTP_ENABLED:false}
+    from: ${SMTP_FROM:noreply@corplearning.local}
+  redis:
+    enabled: ${REDIS_ENABLED:false}
+    dashboard-ttl-seconds: 60
+  batch-risk:
+    enabled: ${BATCH_RISK_ENABLED:false}
+    chunk-size: 100
+
+springdoc:
+  api-docs:
+    path: /api/v1/openapi
+  swagger-ui:
+    path: /swagger-ui.html
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:corplearning}
+    username: ${DB_USER:corpuser}
+    password: ${DB_PASSWORD:corppass}
+    driver-class-name: org.postgresql.Driver

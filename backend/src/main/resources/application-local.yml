@@ -1,0 +1,19 @@
+# Local development profile (H2 in-memory). Active when spring.profiles.active=local
+spring:
+  datasource:
+    url: jdbc:h2:mem:corplearning;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# RBAC off by default for quick employer demo. Enable with RBAC_ENABLED=true or profile local-rbac.
+corp-learning:
+  rbac:
+    enabled: ${RBAC_ENABLED:false}

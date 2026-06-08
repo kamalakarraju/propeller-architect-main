@@ -1,0 +1,27 @@
+# Enable all scheduler jobs with classpath sample feeds (use with: --spring.profiles.active=local,schedulers)
+spring:
+  config:
+    activate:
+      on-profile: schedulers
+
+corp-learning:
+  employee-sync:
+    enabled: true
+    file-path: classpath:scheduler-samples/employees-sync.json
+  data-sync:
+    enabled: true
+    attendance:
+      file-path: classpath:scheduler-samples/attendance-sync.json
+    assessments:
+      file-path: classpath:scheduler-samples/assessments-sync.json
+    milestones:
+      file-path: classpath:scheduler-samples/milestones-sync.json
+  profile-refresh:
+    enabled: true
+  reconciliation:
+    enabled: true
+  risk-scheduler:
+    chain-after-profile-refresh: true
+  report-scheduler:
+    enabled: true
+    types: COMPLIANCE_SUMMARY,AT_RISK_LEARNER_LIST
